@@ -1,0 +1,375 @@
+.dining-header,
+.dining-footer {
+  background: #201e1a;
+  color: #fff4df;
+}
+.dining-header {
+  border: 0;
+}
+.dining-header .head {
+  height: 80px;
+}
+.dining-header .brand-icon,
+.dining-footer .brand-icon {
+  background: #df4a27;
+}
+.dining-header .menu-link {
+  color: #ffd9ab;
+}
+.dining-header .bag-button {
+  background: #ffe8b5;
+  color: #2c221a;
+  border-radius: 22px;
+}
+.dining-header .bag-button b {
+  background: #2c221a;
+  color: #fff6e2;
+}
+.restaurant-menu {
+  max-width: 1536px;
+}
+.campaign {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(360px, 33vw, 485px);
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 19px;
+  background: #a52f17;
+  color: #fff4de;
+}
+.campaign-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 60% center;
+}
+.campaign:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #5a190b80, transparent 64%);
+}
+.campaign-copy {
+  padding: 36px 5% 44px;
+  max-width: 55%;
+}
+.campaign-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.campaign h1 {
+  font-size: clamp(66px, 7.3vw, 116px);
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  margin: 17px 0;
+  text-transform: uppercase;
+}
+.campaign h1 em {
+  font-style: normal;
+  color: #ffde91;
+}
+.campaign-copy p {
+  font-size: clamp(14px, 1.15vw, 18px);
+  max-width: 29ch;
+}
+.campaign-copy a {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 18px;
+  background: #fff0ce;
+  color: #352419;
+  border-radius: 25px;
+  font-weight: 700;
+  padding: 11px 18px;
+}
+.campaign-controls {
+  position: absolute;
+  bottom: 18px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px;
+  background: #261c16db;
+  border-radius: 30px;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.campaign-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+}
+.campaign-controls button:hover {
+  background: #ffffff24;
+}
+.campaign-house-feast,
+.campaign-mint-lime {
+  background: #51291d;
+}
+.campaign-house-feast .campaign-photo,
+.campaign-mint-lime .campaign-photo {
+  width: 66%;
+  left: auto;
+  object-position: center 55%;
+}
+.campaign-house-feast:before,
+.campaign-mint-lime:before {
+  background: linear-gradient(
+    90deg,
+    #412018 28%,
+    #412018ed 36%,
+    transparent 59%
+  );
+}
+.restaurant-menu .menu-section {
+  padding-top: 38px;
+}
+.restaurant-menu .section-rule {
+  display: none;
+}
+.restaurant-menu .menu-title h2 {
+  font-size: clamp(38px, 4vw, 60px);
+  letter-spacing: -0.04em;
+}
+.restaurant-menu .filters {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 17px 0;
+}
+.restaurant-menu .chips {
+  flex: 1 1 auto;
+  gap: 6px;
+}
+.restaurant-menu .chip {
+  border-radius: 24px;
+  padding: 9px 13px;
+}
+.restaurant-menu .chip.active {
+  background: #332820;
+  border-color: #332820;
+}
+.restaurant-menu .search {
+  margin-left: auto;
+  border-radius: 24px;
+}
+.menu-group {
+  margin: 29px 0 45px;
+}
+.group-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+.group-heading h2 {
+  font-size: clamp(29px, 2.6vw, 42px);
+  letter-spacing: -0.025em;
+}
+.group-heading span {
+  height: 1px;
+  flex: 1;
+  background: #d9d1c2;
+}
+.group-heading small {
+  font-variant-numeric: tabular-nums;
+}
+.featured-deals .group-heading h2 {
+  color: #a63315;
+}
+.restaurant-menu .food-photo {
+  aspect-ratio: 1.85;
+}
+.restaurant-menu .food-card {
+  border-radius: 13px;
+}
+.restaurant-menu .food-card .food-kind {
+  color: #994020;
+}
+.dining-footer {
+  border-top: 6px solid #d84c29;
+}
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: clamp(24px, 5vw, 90px);
+  padding: 54px 0 38px;
+}
+.footer-columns h2 {
+  font: 700 20px var(--display);
+  margin-bottom: 12px;
+}
+.dining-footer p,
+.footer-base {
+  font-size: 13px;
+  color: #d4c9b8;
+}
+.footer-columns:has(.footer-special) {
+  grid-template-columns: 1.25fr 0.8fr 1fr 1fr;
+  gap: clamp(20px, 3vw, 52px);
+}
+.footer-columns a.footer-special {
+  position: relative;
+  align-self: start;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  justify-content: space-between;
+  isolation: isolate;
+  min-height: 180px;
+  border-radius: 12px;
+  padding: 14px;
+  overflow: hidden;
+  color: #fff2da;
+}
+.footer-special img,
+.footer-special:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.footer-special:before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(transparent 25%, #25150beb);
+}
+.footer-special small,
+.footer-special strong {
+  display: block;
+  color: inherit;
+}
+.footer-special strong {
+  font: 700 22px/1 var(--display);
+}
+@media (max-width: 720px) {
+  .footer-columns:has(.footer-special) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-columns a.footer-special {
+    grid-column: 1/-1;
+    min-height: 135px;
+  }
+}
+.footer-columns nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.footer-columns a:not(.brand):not(.footer-special),
+.footer-columns button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+  font-size: 14px;
+}
+.footer-columns a:hover,
+.footer-columns button:hover,
+.footer-base a:hover {
+  text-decoration: underline;
+}
+.footer-columns p {
+  margin: 12px 0;
+  max-width: 32ch;
+}
+.footer-identity .brand {
+  font-size: clamp(30px, 3.2vw, 52px);
+}
+.footer-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #514a40;
+  padding: 17px 0 24px;
+}
+@media (max-width: 720px) {
+  .dining-header .head {
+    height: 60px;
+  }
+  .campaign {
+    min-height: 325px;
+    margin-top: 12px;
+    border-radius: 13px;
+  }
+  .campaign-copy {
+    padding: 26px 20px 49px;
+    max-width: 72%;
+  }
+  .campaign h1 {
+    font-size: clamp(46px, 10vw, 72px);
+  }
+  .campaign-copy p {
+    font-size: 13px;
+    max-width: 22ch;
+  }
+  .campaign-photo {
+    object-position: 62% center;
+  }
+  .campaign:before {
+    background: linear-gradient(90deg, #4c1b11e6, #51190782 50%, transparent);
+  }
+  .campaign-controls {
+    right: 10px;
+    bottom: 10px;
+  }
+  .restaurant-menu .menu-section {
+    padding-top: 24px;
+  }
+  .restaurant-menu .filters {
+    display: flex;
+    align-items: stretch;
+  }
+  .restaurant-menu .chips {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow: auto;
+    padding: 4px 2px;
+  }
+  .restaurant-menu .search {
+    width: 100%;
+    margin: 0;
+  }
+  .restaurant-menu .search input {
+    width: 100%;
+  }
+  .menu-group {
+    margin: 22px 0 30px;
+  }
+  .restaurant-menu .food-photo {
+    aspect-ratio: 1.38;
+  }
+  .footer-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 30px 0;
+  }
+  .footer-identity {
+    grid-column: 1/-1;
+  }
+}
+@media print {
+  .dining-footer,
+  .campaign-controls {
+    display: none;
+  }
+}

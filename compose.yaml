@@ -1,0 +1,84 @@
+name: ember-and-bun
+x-api-config: &api-config
+  APP_ENV: development
+  DATABASE_URL: postgresql+psycopg://restaurant_api:${RUNTIME_PASSWORD:?Run node scripts/compose-env.mjs}@db:5432/restaurant
+  PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:3000}
+  SESSION_SECRET: ${SESSION_SECRET:?Generate the development environment}
+
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_DB: restaurant
+      POSTGRES_USER: restaurant_owner
+      POSTGRES_PASSWORD: ${OWNER_PASSWORD:?Generate the development environment}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U restaurant_owner -d restaurant"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *api-config
+      MIGRATION_DATABASE_URL: postgresql+psycopg://restaurant_owner:${OWNER_PASSWORD}@db:5432/restaurant
+      INITIAL_STAFF_PASSWORD: ${MANAGER_PASSWORD:?Generate the development environment}
+    command: ["python","-m","restaurant.setup"]
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment: *api-config
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/api/ready',timeout=3)"]
+      interval: 8s
+      timeout: 5s
+      retries: 10
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      API_ORIGIN: http://api:8000
+  backup:
+    image: postgres:19
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      PGHOST: db
+      PGDATABASE: restaurant
+      PGUSER: restaurant_api
+      PGPASSWORD: ${RUNTIME_PASSWORD}
+    volumes:
+      - backups:/backups
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        umask 077
+        while true; do
+          archive="/backups/restaurant-$$(date -u +%Y%m%dT%H%M%SZ).dump"
+          if pg_dump -Fc --schema=restaurant --file="$$archive.partial"; then
+            mv "$$archive.partial" "$$archive"
+            sleep 86400
+          else
+            sleep 300
+          fi
+        done
+volumes:
+  database:
+  backups:

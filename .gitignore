@@ -1,0 +1,31 @@
+# Node.js and Next.js
+node_modules/
+.next/
+apps/web/out/
+apps/web/next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# Local runtime data and environment settings
+.local/
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Test reports and coverage
+playwright-report/
+test-results/
+.coverage
+.coverage.*
+coverage/
+htmlcov/

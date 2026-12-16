@@ -1,0 +1,23 @@
+{
+  "name": "ember-and-bun",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "start": "npm run start -w apps/web",
+    "test:e2e": "playwright test",
+    "api:types": "openapi-typescript apps/api/openapi.json -o apps/web/lib/schema.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "jsqr": "^1.4.0",
+    "openapi-typescript": "^7.9.0",
+    "prettier": "^3.10.2"
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/windows-x64": "^19.0.0-beta.20"
+  }
+}
